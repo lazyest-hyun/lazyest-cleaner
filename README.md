@@ -1,8 +1,14 @@
 # Lazyest Cleaner
 
-Lazyest Cleaner는 macOS 저장 공간을 한 창에서 스캔하고, 사용자가 확인한 항목만 정리하는 네이티브 SwiftUI 앱이다. macOS 14 이상과 Apple Silicon/Intel Mac을 지원한다.
+Lazyest Cleaner는 Mac에서 용량이 큰 파일과 중복 파일을 찾는 SwiftUI 앱입니다. 파일을 확인한 뒤 선택한 항목만 정리할 수 있습니다.
 
-현재 버전은 **1.1.1**입니다.
+**[Cleaner 1.0.0 공개판 · PKG](https://github.com/lazyest-hyun/lazyest-cleaner/releases/tag/v1.0.0)**　macOS 14+ · Apple Silicon · Intel
+
+릴리스의 **Assets**에서 `Lazyest-Cleaner-1.0.0-universal.pkg`를 선택하세요. 설치만으로 스캔이나 정리가 시작되지는 않습니다. 처음에는 **파일**에서 큰 파일을 찾고 Finder에서 위치와 내용을 확인하세요. 중요한 파일은 별도 사본을 남겨 두세요.
+
+[설치 전 확인](https://lazyest.com/cleaner#public-pkg) · [받은 PKG 대조하기](https://lazyest.com/mac-tools#verify)
+
+현재 소스는 **1.1.1**입니다. 아래 예시 화면과 공개 PKG **1.0.0**의 화면은 다를 수 있습니다.
 
 ![Lazyest Cleaner 저장 공간 개요](docs/images/cleaner-overview.png)
 
@@ -50,7 +56,7 @@ Lazyest Cleaner는 macOS 저장 공간을 한 창에서 스캔하고, 사용자�
 
 2026년 9월 7일 기준 **1.1.1 Apple Silicon·Intel 공용 DMG**를 로컬에서 준비하고 앱·DMG의 Developer ID 서명, Apple 공증, 스테이플과 Gatekeeper 검증을 완료했습니다. 이 새 버전은 아직 공개 GitHub Release에 게시하지 않았습니다. 공개 페이지에 남아 있는 PKG는 이전 버전이며 이번 DMG와 다릅니다.
 
-공개되면 DMG와 SHA-256 체크섬을 확인한 뒤 앱을 `/Applications`로 옮겨 실행합니다. 지금 소스에서 설치하려면 위 설치 명령을 사용합니다.
+1.1.1이 필요한 개발자는 위의 소스 설치 절차를 참고하세요. 공개 PKG를 쓰는 분은 소스를 별도로 빌드할 필요가 없습니다.
 
 ## 로컬 빌드 및 검증
 
@@ -76,7 +82,7 @@ DEVELOPER_DIR="/Applications/Xcode.app/Contents/Developer" swift test --disable-
 
 결과는 `dist/Lazyest Cleaner.app`과 `dist/Lazyest-Cleaner-<version>-universal.zip`에 생성된다. 스크립트는 사용 가능한 Developer ID 또는 Apple Development 인증서를 우선 사용하고, 인증서가 없으면 로컬 검증용 ad hoc 서명을 적용한다. 외부 배포에는 별도의 Developer ID 서명과 Apple 공증이 필요하다.
 
-현재 DMG 배포 절차는 아래 `DMG 패키지`를 사용합니다. 별도 PKG가 필요한 배포자는 Developer ID Installer 인증서와 Keychain 공증 프로필까지 준비한 뒤 아래 선택 절차를 사용할 수 있습니다. 인증 값은 저장소에 기록하지 않습니다.
+개발자용 DMG 제작 절차는 아래 `DMG 패키지`를 사용합니다. 별도 PKG가 필요한 배포자는 Developer ID Installer 인증서와 Keychain 공증 프로필까지 준비한 뒤 아래 선택 절차를 사용할 수 있습니다. 인증 값은 저장소에 기록하지 않습니다.
 
 ```bash
 CLEANER_CODESIGN_IDENTITY="Developer ID Application: ..." \
@@ -122,7 +128,7 @@ swift build --disable-sandbox
 
 ### DMG 패키지
 
-현재 배포 형식은 DMG입니다. Developer ID Application으로 서명한 앱을 준비하면 Installer 인증서 없이 패키징할 수 있습니다. 이 명령은 앱과 DMG를 각각 Apple에 공증하고 Gatekeeper 검사를 통과한 파일 및 상대 경로 SHA-256 체크섬을 남깁니다. 공개 업로드는 수행하지 않습니다.
+개발자가 새 배포본을 만들 때 쓰는 형식은 DMG입니다. Developer ID Application으로 서명한 앱을 준비하면 Installer 인증서 없이 패키징할 수 있습니다. 이 명령은 앱과 DMG를 각각 Apple에 공증하고 Gatekeeper 검사를 통과한 파일 및 상대 경로 SHA-256 체크섬을 남깁니다. 공개 업로드는 수행하지 않습니다.
 
 ```sh
 LAZYEST_CODESIGN_IDENTITY="Developer ID Application: <publisher> (<team-id>)" \

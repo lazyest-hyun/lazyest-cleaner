@@ -1,7 +1,17 @@
 name: CI
 
 on:
+  # Integration and release refs have their own check. Other branches use
+  # pull_request (including forks) or workflow_dispatch before integration.
   push:
+    branches:
+      - main
+      - develop
+      - dev
+      - release
+      - 'release/**'
+    tags:
+      - '**'
     paths-ignore:
       - 'README.md'
   pull_request:
